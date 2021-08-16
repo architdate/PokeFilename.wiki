@@ -25,3 +25,42 @@ CustomNamer lets a user provide an input for 1 string for Standard Pokemon (PK3+
   - `{PID:X8}` - The :X8 represents 8 digits of hexadecimal values. So in the example of the above zeraora, if we used this instead of just {PID} we would get `B10BC4DF` as the output (8 digits of hexadecimal values)
   - You can read about these format strings more through C# Microsoft Docs
 - For example, an input such as `{IV_HP:00}.{IV_ATK:00}.{IV_DEF:00}.{IV_SPA:00}.{IV_SPD:00}.{IV_SPE:00}` will give an output like this `31.02.12.09.00.10`
+
+### Nested Properties
+- Let us take the following example of a property from the PKHeX source code:
+
+![](https://i.imgur.com/hQKoWOo.png)
+- This is a DateTime object in C#. If we just want to extract the year the pokemon was caught, we need to do MetDate.Year (since Year is a nested property of the DateTime object)
+- CustomNamer also supports these types of nested properties.
+- For example, `{MetDate.Year}` will give you back `2021`
+- Note that only Properties are supported and not Methods.
+
+### Enums Support
+- PKHeX has support for a lot of Enums. You can find them by [searching "enum" in the PKHeX Repo](https://github.com/kwsch/PKHeX/search?q=enum)
+- CustomNamer supports enum casting. This allows you to cast the output to a specific Enum.
+- For example, there is a `Species` Enum in PKHeX which you can find [here](https://github.com/kwsch/PKHeX/blob/master/PKHeX.Core/Game/Enums/Species.cs)
+- Since {Species} gives the integer corresponding to the Species number, you can cast it to the Species enum to get the species name
+- Enum Casting can be seen in the following examples:
+  - `{(Species)Species}` which will result in `Zeraora`
+  - `{(Ball)Ball}` which will result in `Cherish`
+  - `{(Move)Move1}` which will result in `PlasmaFists`
+
+### Custom Extensions
+- There are a few other details that cannot be called through properties, enums and formatting alone, which we may want to capture in the filename.
+- There are some extension properties that have been [programmed in the code](https://i.imgur.com/lWp7ItS.png) as of the writing of this guide.
+- These are some of the examples:
+  - `{Legality}` returns "Legal" or "Illegal" as the output
+  - `{CharacteristicText}` will return the text of the Pokemon Characteristic (eg. Mischievious)
+  - `{ConditionalForm}` will return "-<form>" if it exists or return an empty string
+  - `{ShinySymbol}` will return ■ if it is a square shiny or ★ if it is a regular shiny
+
+### Example
+Here is an example that involves all of the concepts described above
+- Input string:
+```
+{Species:000}-{Form:00} XOR{ShinyXor} - {(Species)Species} - {(Nature)Nature} - {IV_HP:00}.{IV_ATK:00}.{IV_DEF:00}.{IV_SPA:00}.{IV_SPD:00}.{IV_SPE:00} - {OT_Name} - {TrainerID7:000000} - {(Ball)Ball} - {Checksum:X4}{EncryptionConstant:X8} - {Legality}
+```
+- Output filename:
+```
+898-00 XOR62936 - Calyrex - Hardy - 31.31.31.31.31.31 - Archit - 143092 - Safari - 659C00183417 - Legal.pk8
+```
