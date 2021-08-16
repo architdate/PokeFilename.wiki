@@ -7,3 +7,4 @@
 
 **Installation**
 * [Installing PokeFilename](https://github.com/architdate/PokeFilename/wiki/Installing-PokeFilename)
+* [Making a new Namer](https://github.com/architdate/PokeFilename/wiki/Making-a-new-Namer)
