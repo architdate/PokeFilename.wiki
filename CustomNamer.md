@@ -1,5 +1,14 @@
 ## CustomNamer
-CustomNamer lets a user provide an input for 1 string for Standard Pokemon (PK3+) and 1 string for Gameboy Pokemon (PK1 and PK2) for naming customization. This page will be divided into sections regarding using Properties, Numerical Formatting, Nested Properties, Enums, Custom Extensions. Some cursory knowledge regarding the PKHeX source code may be needed to make use of CustomNamer to its full extent.
+CustomNamer lets a user provide an input for 1 string for Standard Pokemon (PK3+) and 1 string for Gameboy Pokemon (PK1 and PK2 non VC) for naming customization. This page will be divided into sections regarding using Properties, Numerical Formatting, Nested Properties, Enums, Custom Extensions. Some cursory knowledge regarding the PKHeX source code may be needed to make use of CustomNamer to its full extent.
+
+### Usage:
+- Open the settings by navigating to `Tools > PokeFilename`
+- Set the `PKMNamer` setting to `CustomNamer`
+
+![](https://i.imgur.com/GSgbUUJ.png)
+- The `RegularFormat` setting is for Standard Pokemon (PK3+)
+- The `GameboyFormat` setting is for Gameboy Pokemon (PK1 and PK2 non VC)
+- The rules for setting these 2 strings are explained below in this guide.
 
 ### Using PKM Properties
 - PKM properties are all the details regarding the PKM file that are not functions (Methods). In the PKHeX sourcecode, you will see these properties being called like this `pkm.<PropertyName>`
