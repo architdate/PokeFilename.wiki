@@ -9,7 +9,6 @@ These are the installation instructions for installing the plugins.
 1. Create a new folder named `plugins` in the same directory as `PKHeX.exe`.  
 
 1. **VERY IMPORTANT. DO NOT SKIP THIS STEP.** Right click the PokeFilename zip file, click "Properties", and select to Unblock.  
-![](https://user-images.githubusercontent.com/30205550/94996014-a6044480-0567-11eb-88d4-3e99386961c7.gif)
 
 1. Extract the `dll` file from the PokeFilename zip file and put them in the `plugins` folder. The `pdb` file can be safely ignored. You can delete the PokeFilename zip and extracted folder afterwards.  
 
