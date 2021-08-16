@@ -13,3 +13,4 @@ This Namer has a few conditional statements which cannot be replicated through t
 - Navigate to `Tools > PokeFilename` and set the PKMNamer setting to `AnubisNamer`
 
 ![](https://i.imgur.com/FmMkPZ9.png)
+- Close out of the settings and you will be able to use `AnubisNamer` for your file exports
