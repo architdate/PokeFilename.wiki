@@ -4,8 +4,8 @@ PokeFilename adds additional customization to the output filenames for Pokemon g
 
 The project is structured to have a few Pre-Loaded Naming Templates (hereby called Namers) as well as a Custom Naming Template (CustomNamer) that can be configured and customized by the user.
 
-Instructions regarding creating your own Preconfigured Namer and then contributing it back to the respository can be found here
+Instructions regarding creating your own Preconfigured Namer and then contributing it back to the respository can be found [here](https://github.com/architdate/PokeFilename/wiki/Making-a-new-Namer)
 
-Details regarding configuration of the `CustomNamer` along with examples will also be provided in the Wiki here
+Details regarding configuration of the `CustomNamer` along with examples will also be provided in the Wiki [here](https://github.com/architdate/PokeFilename/wiki/CustomNamer)
 
 Contributions of your own Namer creations are highly appreciated and encouraged! 
