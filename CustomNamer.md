@@ -17,3 +17,11 @@ CustomNamer lets a user provide an input for 1 string for Standard Pokemon (PK3+
   - `Nickname` is the Nickname of the Pokemon. Since it does not have a nickname, it retains the species name ("Zeraora")
   - `PID` is a 32 bit integer. `B10BC4DF` in hexadecimal is equal to 2970338527
 
+### Using Numerical Formatting
+- Sometimes numerical properties of a Pokemon may not be desired as a standard decimal number. At times, we would rather have the numerical output with padded zeroes or in a hexadecimal format
+- To solve this, CustomNamer accepts formatting strings for numerical outputs. You can read more about these formatting strings below with the help of some examples
+- Formatting strings are used in the following ways:
+  - `{Species:000}` -  The :000 represents that you want atleast 3 digits as part of the output. So if you are exporting a Pikachu, the output for {Species:000} would be `025` instead of just `25`
+  - `{PID:X8}` - The :X8 represents 8 digits of hexadecimal values. So in the example of the above zeraora, if we used this instead of just {PID} we would get `B10BC4DF` as the output (8 digits of hexadecimal values)
+  - You can read about these format strings more through C# Microsoft Docs
+- For example, an input such as `{IV_HP:00}.{IV_ATK:00}.{IV_DEF:00}.{IV_SPA:00}.{IV_SPD:00}.{IV_SPE:00}` will give an output like this `31.02.12.09.00.10`
